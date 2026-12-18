@@ -1,13 +1,15 @@
 // galen's square root simplifier for a TI-84 Plus CE
 #include <stdio.h>
+#include <ti/screen.h>
+
 
 int main() {
     long long coefficient = 0;
     long long radicand = 0;
-    printf("Enter coefficient:\n");
-    scanf("%lld", &coefficient);
+    os_GetStringInput("Enter coefficient:", coefficient, sizeof(coefficient));
+    sscanf(coefficient, "%lld", &coefficient);
     printf("Enter radicand (must be positive):\n");
-    scanf("%lld", &radicand);
+    // scanf("%lld", &radicand);
     if (radicand<0) {
         printf("Radicand must be positive! \n");
         return 0;
